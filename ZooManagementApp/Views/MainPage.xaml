@@ -1,0 +1,120 @@
+﻿<Page x:Class="ZooManagementApp.Views.MainPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Главная страница"
+      Background="{DynamicResource PageBg}">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,12">
+            <TextBlock Text="Реестр обитателей зоопарка" FontSize="22" FontWeight="Bold"
+                       Foreground="{DynamicResource TextMain}" DockPanel.Dock="Left"/>
+            <TextBlock x:Name="TxtCount" FontSize="14" VerticalAlignment="Bottom"
+                       Foreground="{DynamicResource TextMain}" HorizontalAlignment="Right"/>
+        </DockPanel>
+
+        <Border Grid.Row="1" Background="{DynamicResource CardBg}" CornerRadius="6"
+                Padding="12" Margin="0,0,0,10">
+            <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <StackPanel Margin="0,0,12,6">
+                    <TextBlock Text="Поиск (кличка / вид):" FontSize="11"
+                               Foreground="{DynamicResource TextMain}" Margin="0,0,0,3"/>
+                    <TextBox x:Name="TxtSearch" Width="180" Height="28"
+                             VerticalContentAlignment="Center" Padding="5,0"
+                             TextChanged="FilterChanged"/>
+                </StackPanel>
+
+                <StackPanel Margin="0,0,12,6">
+                    <TextBlock Text="Статус здоровья:" FontSize="11"
+                               Foreground="{DynamicResource TextMain}" Margin="0,0,0,3"/>
+                    <ComboBox x:Name="CmbHealthFilter" Width="135" Height="28"
+                              SelectedIndex="0" SelectionChanged="FilterChanged">
+                        <ComboBoxItem Content="Все статусы"/>
+                        <ComboBoxItem Content="Здоров"/>
+                        <ComboBoxItem Content="На лечении"/>
+                        <ComboBoxItem Content="Карантин"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Margin="0,0,12,6">
+                    <TextBlock Text="Пол:" FontSize="11"
+                               Foreground="{DynamicResource TextMain}" Margin="0,0,0,3"/>
+                    <ComboBox x:Name="CmbGenderFilter" Width="100" Height="28"
+                              SelectedIndex="0" SelectionChanged="FilterChanged">
+                        <ComboBoxItem Content="Любой"/>
+                        <ComboBoxItem Content="М"/>
+                        <ComboBoxItem Content="Ж"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Margin="0,0,12,6">
+                    <TextBlock Text="Вольер:" FontSize="11"
+                               Foreground="{DynamicResource TextMain}" Margin="0,0,0,3"/>
+                    <ComboBox x:Name="CmbEnclosureFilter" Width="140" Height="28"
+                              SelectionChanged="FilterChanged"/>
+                </StackPanel>
+
+                <StackPanel Margin="0,0,12,6">
+                    <TextBlock Text="Сортировка:" FontSize="11"
+                               Foreground="{DynamicResource TextMain}" Margin="0,0,0,3"/>
+                    <ComboBox x:Name="CmbSort" Width="165" Height="28"
+                              SelectedIndex="0" SelectionChanged="FilterChanged">
+                        <ComboBoxItem Content="По умолчанию (ID)"/>
+                        <ComboBoxItem Content="Кличка (А → Я)"/>
+                        <ComboBoxItem Content="Кличка (Я → А)"/>
+                        <ComboBoxItem Content="Вид (А → Я)"/>
+                        <ComboBoxItem Content="Сначала молодые"/>
+                        <ComboBoxItem Content="Сначала старшие"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <Button Content="↺ Сбросить" Width="95" Height="28"
+                        Margin="0,14,0,6" Click="BtnResetFilters_Click"/>
+            </WrapPanel>
+        </Border>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button x:Name="BtnDeleteAnimal" Content="🗑 Удалить выбранное" Width="170" Height="30"
+                    Background="#C0392B" Foreground="White" FontWeight="Bold"
+                    BorderThickness="0" Click="BtnDeleteAnimal_Click"/>
+        </StackPanel>
+
+        <DataGrid x:Name="DgAnimals" Grid.Row="3" AutoGenerateColumns="False"
+                  IsReadOnly="True" CanUserAddRows="False" SelectionMode="Single"
+                  CanUserSortColumns="True" GridLinesVisibility="Horizontal"
+                  Background="White" Foreground="#2C3E50" RowHeaderWidth="0">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                <DataGridTextColumn Header="Кличка" Binding="{Binding Name}" Width="140"/>
+                <DataGridTextColumn Header="Вид" Binding="{Binding Species}" Width="160"/>
+                <DataGridTextColumn Header="Год рожд." Binding="{Binding BirthYear}" Width="90"/>
+                <DataGridTextColumn Header="Пол" Binding="{Binding Gender}" Width="60"/>
+                <DataGridTextColumn Header="Статус здоровья" Binding="{Binding HealthStatus}" Width="135"/>
+                <DataGridTextColumn Header="Вольер / Зона" Binding="{Binding EnclosureName}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Border x:Name="PanelVetActions" Grid.Row="4" Margin="0,12,0,0"
+                Background="{DynamicResource CardBg}" CornerRadius="6" Padding="12">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="Новый статус для выбранного животного:"
+                           VerticalAlignment="Center" Margin="0,0,10,0"
+                           Foreground="{DynamicResource TextMain}"/>
+                <ComboBox x:Name="CmbNewStatus" Width="140" Height="28" SelectedIndex="0">
+                    <ComboBoxItem Content="Здоров"/>
+                    <ComboBoxItem Content="На лечении"/>
+                    <ComboBoxItem Content="Карантин"/>
+                </ComboBox>
+                <Button Content="Обновить статус" Width="135" Height="28" Margin="10,0,0,0"
+                        Background="#2980B9" Foreground="White" BorderThickness="0"
+                        Click="BtnUpdateStatus_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

@@ -1,0 +1,26 @@
+﻿<Window x:Class="ZooManagementApp.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Авторизация — Зоопарк" Height="370" Width="390"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        Background="#F5F6FA">
+    <Grid Margin="30">
+        <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="🦁 Учёт в зоопарке" FontSize="22" FontWeight="Bold"
+                       Foreground="#2C3E50" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+            <TextBlock Text="Логин:" Margin="0,5,0,3" Foreground="#2C3E50"/>
+            <TextBox x:Name="TxtUsername" Height="32" FontSize="14" Padding="6,3"/>
+
+            <TextBlock Text="Пароль:" Margin="0,12,0,3" Foreground="#2C3E50"/>
+            <PasswordBox x:Name="TxtPassword" Height="32" FontSize="14" Padding="6,3"/>
+
+            <TextBlock x:Name="TxtError" Foreground="#C0392B" Margin="0,10,0,0"
+                       TextWrapping="Wrap" Visibility="Collapsed"/>
+
+            <Button Content="Войти" Height="38" Margin="0,20,0,0"
+                    Background="#2C3E50" Foreground="White" FontWeight="Bold"
+                    FontSize="14" Click="BtnLogin_Click" IsDefault="True"/>
+        </StackPanel>
+    </Grid>
+</Window>
